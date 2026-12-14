@@ -657,7 +657,7 @@ function App() {
             e(Tags, { c: selR.card, hl: flt })),
           e(Receipt, { r: selR, rankLabel: selRank === 1 ? '추천 1위' : selRank + '위', openSheet: setSheet, usedFlag: promo && used[selR.card.id], better: res.ok[0] && res.ok[0].card.id !== selR.card.id && res.ok[0].amount > selR.amount ? res.ok[0] : null, onBetter: function () { setSel(res.ok[0].card.id); } }),
           promo ? e('label', { className: 'used-inline' },
-            e('input', { type: 'checkbox', checked: !!used[selR.card.id], onChange: function (ev) { setUsed(selR.card.id, ev.target.checked); } }),
+            e('input', { type: 'checkbox', checked: !!used[selR.card.id], onChange: function (ev) { setSel(selR.card.id); setUsed(selR.card.id, ev.target.checked); } }),
             e('span', { className: 'box' }, e(Icon, { n: 'check', w: 2.4 })),
             e('span', null, '고객이 이 카드 신규 혜택을 못 받아요 ', e('small', null, '→ 기본할인으로 다시 계산하고 다른 카드와 비교'))) : null
         ) : null,
